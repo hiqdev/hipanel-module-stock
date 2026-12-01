@@ -49,7 +49,11 @@ test.describe("Ensure I can change serial to real @hipanel-module-stock", () => 
 async function setSerial(serial: string, page: Page) {
   await page.locator("#set-serial-form div[class*=serial] input").fill(serial);
   await page.locator("text=Submit").click();
-  await expect(page.locator(`td:has-text("${serial}")`)).toHaveCount(1);
+  await seeSerialInGrid(serial, page);
+}
+
+async function seeSerialInGrid(serial: string, page: Page) {
+  await expect(page.getByRole("link", { name: serial, exact: true })).toHaveCount(1);
 }
 
 async function searchByOldSerial(indexPage: Index, serial: string) {
@@ -65,7 +69,7 @@ async function setSerialAsPartId(page: Page) {
   const id = await page.locator("#set-serial-form input[id*=id]").inputValue();
   await page.locator("#set-serial-form div[class*=serial] input").fill(id);
   await page.locator("text=Submit").click();
-  await expect(page.locator(`td:has-text("${id}")`)).toHaveCount(1);
+  await seeSerialInGrid(id, page);
 }
 
 async function tryToSetTwoRealSerialsForOnePart(realSerial: string, page: Page) {
@@ -77,5 +81,5 @@ async function tryToSetTwoRealSerialsForOnePart(realSerial: string, page: Page) 
 async function setRealSerial(realSerial: string, page: Page) {
   await page.locator("textarea[id*=serials]").fill(`${realSerial}`);
   await page.locator("text=Save").click();
-  await expect(page.locator(`td:has-text("${realSerial}")`)).toHaveCount(1);
+  await seeSerialInGrid(realSerial, page);
 }

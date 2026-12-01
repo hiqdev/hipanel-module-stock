@@ -1,6 +1,7 @@
 import { test } from "@hipanel-core/fixtures";
-import { expect, Page } from "@playwright/test";
+import { expect, Locator, Page } from "@playwright/test";
 import Index from "@hipanel-core/page/Index";
+import { UniqueId } from "@hipanel-core/shared/lib";
 
 test.describe("Ensure I can change serial to real @hipanel-module-stock", () => {
 
@@ -25,7 +26,40 @@ test.describe("Ensure I can change serial to real @hipanel-module-stock", () => 
     await tryToSetTwoRealSerialsForOnePart("test_real_serials_1", page);
     await setRealSerial("test_real_serials_1", page);
   });
+
+  test("Find a part by its old serial and see it on the part page @manager", async ({ page }) => {
+    const oldSerial = await indexPage.getValueInColumnByNumberRow("Serial", 1);
+    const newSerial = UniqueId.generate("test_serial_");
+
+    await indexPage.chooseNumberRowOnTable(1);
+    await indexPage.clickDropdownBulkButton("Bulk actions", "Set serial");
+    await setSerial(newSerial, page);
+
+    await searchByOldSerial(indexPage, newSerial);
+    await indexPage.hasRowsOnTable(0);
+
+    await searchByOldSerial(indexPage, oldSerial);
+    await indexPage.hasRowsOnTable(1);
+    await page.getByRole("link", { name: newSerial, exact: true }).click();
+
+    await expect(oldSerialsOnPartPage(page)).toContainText(`: ${oldSerial}`);
+  });
 });
+
+async function setSerial(serial: string, page: Page) {
+  await page.locator("#set-serial-form div[class*=serial] input").fill(serial);
+  await page.locator("text=Submit").click();
+  await expect(page.locator(`td:has-text("${serial}")`)).toHaveCount(1);
+}
+
+async function searchByOldSerial(indexPage: Index, serial: string) {
+  await indexPage.setFilter("old_serial_ilike", serial);
+  await indexPage.submitSearchButton();
+}
+
+function oldSerialsOnPartPage(page: Page): Locator {
+  return page.locator("tr", { has: page.locator("th", { hasText: "Old serials" }) }).locator("td");
+}
 
 async function setSerialAsPartId(page: Page) {
   const id = await page.locator("#set-serial-form input[id*=id]").inputValue();

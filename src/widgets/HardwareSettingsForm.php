@@ -3,6 +3,7 @@
 namespace hipanel\modules\stock\widgets;
 
 use hipanel\modules\stock\models\HardwareSettings;
+use Yii;
 use yii\base\Widget;
 use yii\widgets\ActiveForm;
 
@@ -23,7 +24,7 @@ class HardwareSettingsForm extends Widget
         $name = "props[$type][$attribute]";
         $field = $this->findField($type, $attribute);
         $label = $this->model->getAttributeLabel($attribute);
-        $unit = $field['unit'] ?? null;
+        $unit = isset($field['unit']) ? Yii::t('hipanel:stock', $field['unit']) : null;
 
         if (!empty($field['options'])) {
             $value = (string) ($this->model->props[$type][$attribute] ?? '');

@@ -58,9 +58,6 @@ class Model extends YiiModel
                     'tags',
                     'tags_all',
                     'props',
-                    'prop_tag',
-                    'prop_tags',
-                    'prop_tags_all',
                     'partno',
                     'with_counters',
                     'with_prices',
@@ -68,29 +65,6 @@ class Model extends YiiModel
                     'show_hidden_from_user',
                     'dcs',
                     'counters',
-
-                    // Chassis
-                    'UNITS_QTY',
-                    '35_HDD_QTY',
-                    '25_HDD_QTY',
-
-                    // Server
-                    'units_qty',
-                    '35_hdd_qty',
-                    '25_hdd_qty',
-                    'ram_qty',
-                    'cpu_qty',
-
-                    // HDD
-                    'FORMFACTOR',
-
-                    // Motherboard
-                    'RAM_AMOUNT',
-                    'RAM_QTY',
-                    'CPU_QTY',
-
-                    // RAM
-                    'RAM_VOLUME',
                 ],
                 'safe',
             ],
@@ -145,26 +119,6 @@ class Model extends YiiModel
             'is_favorite' => Yii::t('hipanel:stock', 'Is favorite'),
             'warranty_months' => Yii::t('hipanel:stock', 'Warranty months'),
             'set_warranty_till_in_exising_parts' => Yii::t('hipanel:stock', 'Set warranty till in exising parts'),
-            // Chassis
-            'UNITS_QTY' => Yii::t('hipanel:stock', 'Units'),
-            '35_HDD_QTY' => Yii::t('hipanel:stock', '3.5" HDD'),
-            '25_HDD_QTY' => Yii::t('hipanel:stock', '2.5" HDD'),
-            // Server
-            'units_qty' => Yii::t('hipanel:stock', 'Units'),
-            '35_hdd_qty' => Yii::t('hipanel:stock', '3.5" HDD'),
-            '25_hdd_qty' => Yii::t('hipanel:stock', '2.5" HDD'),
-            'ram_qty' => Yii::t('hipanel:stock', 'RAM slots'),
-            'cpu_qty' => Yii::t('hipanel:stock', 'CPU quantity'),
-            // CPU
-            'prop_tags' => Yii::t('hipanel:stock', 'Tags'),
-            // HDD
-            'FORMFACTOR' => Yii::t('hipanel:stock', 'Form factor'),
-            // Motherboard
-            'RAM_AMOUNT' => Yii::t('hipanel:stock', 'Max RAM'),
-            'RAM_QTY' => Yii::t('hipanel:stock', 'RAM slots'),
-            'CPU_QTY' => Yii::t('hipanel:stock', 'CPU sockets'),
-            // RAM
-            'RAM_VOLUME' => Yii::t('hipanel:stock', 'RAM volume'),
             'dcs' => Yii::t('hipanel:stock', 'DCS'),
             'brand' => Yii::t('hipanel:stock', 'Brand'),
             'model' => Yii::t('hipanel:stock', 'Model'),

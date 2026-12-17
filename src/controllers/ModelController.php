@@ -141,22 +141,6 @@ class ModelController extends CrudController
         ]);
     }
 
-    public function actionSubform()
-    {
-        $subFormName = Yii::$app->request->post('subFormName');
-        $itemNumber = Yii::$app->request->post('itemNumber');
-        if ($subFormName) {
-            $validFormNames = $this->getCustomType();
-            if (in_array($subFormName, $validFormNames, true)) {
-                return $this->renderAjax('_' . $subFormName, ['model' => new Model(), 'i' => $itemNumber]);
-            }
-
-            return '';
-        }
-
-        return '';
-    }
-
     public function getTypes()
     {
         return $this->getRefs('type,model', 'hipanel:stock');
@@ -175,11 +159,6 @@ class ModelController extends CrudController
     public function getBrands()
     {
         return $this->getRefs('type,brand', 'hipanel:stock');
-    }
-
-    public function getCustomType()
-    {
-        return ['server', 'chassis', 'motherboard', 'ram', 'hdd', 'cpu'];
     }
 
     public function actionSetLocations()

@@ -39,6 +39,7 @@ class HardwareSettingsAction extends Action
 
         return $this->controller->renderAjax('@vendor/hiqdev/hipanel-module-stock/src/views/model/modals/hardware-settings', [
             'model' => $model,
+            'fields' => HardwareSettings::perform('get-hardware-settings-fields', ['model_type' => $modelType])['fields'] ?? [],
         ]);
     }
 }
